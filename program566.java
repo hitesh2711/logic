@@ -68,10 +68,10 @@ class MarvellousDBMS
         System.out.println("----------------------------------------------------------------");
     }
 
-    // Select * from employee where Eno = 3
+    //select * from employee where Eno =3
     public void SelectSpecific(int id)
     {
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
             if(eref.Eno == id)
             {
@@ -81,10 +81,10 @@ class MarvellousDBMS
         }
     }
 
-    // Select * from employee where Ename = "Amit"
+    //select * from employee where Ename = "Amit"
     public void SelectSpecific(String str)
     {
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
             if(str.equals(eref.Ename))
             {
@@ -94,13 +94,13 @@ class MarvellousDBMS
         }
     }
 
-    // delete from Emplyee where Eno = 2
+    //delete from employee where Eno = 2
     public void DeleteData(int no)
     {
         int index = 0;
         boolean bFlag = false;
 
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
             if(eref.Eno == no)
             {
@@ -108,11 +108,10 @@ class MarvellousDBMS
                 break;
             }
             index++;
-        }  
-
+        }
         if(bFlag == false)
         {
-            System.out.println("Unable to remove the element as element is not there in database");
+            System.out.println("Ubable to remove the elements as element is not there in database");
         }
         else
         {
@@ -120,13 +119,13 @@ class MarvellousDBMS
         }
     }
 
-    // delete from Employee where Enmae = "Sagar"
+    //delete from employee where employee name is sagar
     public void DeleteData(String str)
     {
         int index = 0;
         boolean bFlag = false;
 
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
             if(str.equals(eref.Ename))
             {
@@ -134,80 +133,74 @@ class MarvellousDBMS
                 break;
             }
             index++;
-        }  
-
+        }
         if(bFlag == false)
         {
-            System.out.println("Unable to remove the element as element is not there in database");
+            System.out.println("Ubable to remove the elements as element is not there in database");
         }
         else
         {
             lobj.remove(index);
         }
+      
     }
-
-    // select Count(Eno) from Employee
+    //select Count(Eno) from employee
     public void AggregateCount()
     {
-        System.out.println("Number of records in the Employee table : "+Employee.Counter); 
+        System.out.println("Number of records in the Employee table is:"+lobj.size());
     }
 
-    // select Count(ESalary) from Employee
+       //select Count(ESalary) from employee
     public void AggregateSum()
     {
-        int iSum = 0;
-
-        for(Employee eref : lobj)
-        {
-            iSum = iSum + eref.Esalary;
-        }
-
-        System.out.println("Summation of records in the Employee table : "+iSum); 
-    }
-
-    // select Avg(ESalary) from Employee
-        public void AggregateAvg()
+    int iSum = 0;
+    for(Employee eref:lobj)
     {
-        int iSum = 0;
+        iSum = iSum +eref.Esalary;
+    }
+    System.out.println("Summation of records in employee table ::"+iSum);
+    }
+    //select avg(Esalary) from Employee
 
-        for(Employee eref : lobj)
-        {
-            iSum = iSum + eref.Esalary;
-        }
-
-        System.out.println("Average of records in the Employee table : "+(iSum/ lobj.size())); 
+    public void AggregateAverage()
+    {
+    int iSum = 0;
+    for(Employee eref:lobj)
+    {
+        iSum = iSum +eref.Esalary;
+    }
+    System.out.println("Average  of records in employee table ::"+iSum/lobj.size());
     }
 
-    // select Max(ESalary) from Employee
+    //select Max(Esalary) from Employee
     public void AggregateMax()
     {
         int iMax = lobj.get(0).Esalary;
 
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
-            if(eref.Esalary > iMax)
+            if(eref.Esalary>iMax)
             {
                 iMax = eref.Esalary;
             }
-        } 
-
-        System.out.println("Maximum of records in the Employee table : "+iMax); 
+        }
+        System.out.println("Maximum of records in the employee table is"+iMax);
     }
 
-    // select Min(ESalary) from Employee
+    
+    //select Max(Esalary) from Employee
     public void AggregateMin()
     {
         int iMin = lobj.get(0).Esalary;
 
-        for(Employee eref : lobj)
+        for(Employee eref:lobj)
         {
-            if(eref.Esalary < iMin)
+            if(eref.Esalary<iMin)
             {
                 iMin = eref.Esalary;
             }
-        } 
-
-        System.out.println("Minimum of records in the Employee table : "+iMin); 
+        }
+        System.out.println("Maximum of records in the employee table is"+iMin);
     }
 }
 
@@ -224,10 +217,10 @@ class program566
 
         mobj.AggregateCount();
         mobj.AggregateSum();
-        mobj.AggregateAvg();
+        mobj.AggregateAverage();
         mobj.AggregateMax();
         mobj.AggregateMin();
-        
+
         mobj = null;
         System.gc();
     }

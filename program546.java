@@ -8,16 +8,16 @@ class Employee
     public String Eaddress;
     public int Esalary;
 
-    public Employee(int A, String B, int C, String D, int E)
+    public Employee(int A,String B,int C,String D,int E)
     {
         Eno = A;
         Ename = B;
         Eage = C;
-        Eaddress = D;  
+        Eaddress = D;
         Esalary = E;
     }
-}
 
+}
 class program546
 {
     public static void main(String Arg[])
